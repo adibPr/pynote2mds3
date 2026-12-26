@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=64"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -17,11 +17,11 @@ dependencies = [
     "boto3",
     "nbformat",
     "nbconvert",
-    "appdirs",
+    "platformdirs",
 ]
 
 [project.scripts]
-pynote2mds3 = "pynote2mds3:main"
+pynote2mds3 = "pynote2mds3.cli:main"
 
 [tool.setuptools]
 packages = ["pynote2mds3"]

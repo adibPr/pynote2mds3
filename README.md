@@ -1,15 +1,29 @@
 # pynote2mds3
 
-[pynote2mds3](https://github.com/adibPr/pynote2mds3) is a script to convert a python notebook into a markdown, but with local image and generated image being uploaded to S3. The original goal is to use jupyter notebook as a tool to writing my blog, wh$
+[pynote2mds3](https://github.com/adibPr/pynote2mds3) is a script to convert a python notebook into a markdown, but with local image and generated image being uploaded to S3. The original goal is to use jupyter notebook as a tool to writing my blog, where the notebook is converted to markdown and the images are hosted on S3.
 
 ## Installation
 
-1. Download/clone the repo
-2. Install with: ```python setup.py install```
+The package provides a `pynote2mds3` command line entry point. Install it with one of the following:
+
+- Using [uv](https://docs.astral.sh/uv/) (recommended):
+  ```
+  uv tool install .
+  ```
+- Using [pipx](https://pipx.pypa.io/):
+  ```
+  pipx install .
+  ```
+- Using pip in an existing environment:
+  ```
+  pip install .
+  ```
+
+For development from a clone, run `uv sync`, then use `uv run pynote2mds3` or `.venv/bin/pynote2mds3`.
 
 ## Usage
 
-First, you need to create a configuration file. It just a .ini file with your AWS or other S3 compactible access information. You can find the example configuration on config.sample.ini. Put this file in `~/.config/pynote2mds3/config.ini`.Then you are ready to go. 
+First, you need to create a configuration file. It just a .ini file with your AWS or other S3 compatible access information. You can find the example configuration on `config.ini.sample`. Put this file in `~/.config/pynote2mds3/config.ini`. Then you are ready to go.
 
 To convert a notebook, run `pynote2mds3 notes.ipynb`.
 Check the `pynote2mds3 --help` for more information.

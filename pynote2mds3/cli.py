@@ -5,7 +5,7 @@ import sys
 import argparse
 import logging
 
-from appdirs import AppDirs
+from platformdirs import AppDirs
 
 from pynote2mds3.util import get_logger
 from pynote2mds3.note import Note, logger as note_logger
