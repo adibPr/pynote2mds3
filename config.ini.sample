@@ -4,6 +4,8 @@ bucket: bucketname
 secret_key: secret
 access_key: access
 endpoint_url: https://region.aws.com
+; optional path to a CA bundle, required for S3 endpoints using a private CA
+; ca_bundle: /etc/ssl/certs/ca-certificates.crt
 
 [encryption]
 algo: your algo 

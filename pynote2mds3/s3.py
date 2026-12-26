@@ -30,15 +30,19 @@ class S3Client:
         self.config = self._load_config(config_path)
         os.environ['AWS_REQUEST_CHECKSUM_CALCULATION'] = 'when_required'
         os.environ['AWS_RESPONSE_CHECKSUM_VALIDATION'] = 'when_required'
-        self.client = boto3.client("s3", 
-                    aws_access_key_id=self.config['credentials']['access_key'],
-                    aws_secret_access_key=self.config['credentials']['secret_key'],
-                    endpoint_url=self.config['credentials']['endpoint_url'],
-                    config=Config(
-                        request_checksum_calculation='when_required',
-                        response_checksum_validation='when_required'
-                    )
-                )
+        client_kwargs = {
+            "aws_access_key_id": self.config['credentials']['access_key'],
+            "aws_secret_access_key": self.config['credentials']['secret_key'],
+            "endpoint_url": self.config['credentials']['endpoint_url'],
+            "config": Config(
+                request_checksum_calculation='when_required',
+                response_checksum_validation='when_required'
+            ),
+        }
+        ca_bundle = self.config['credentials'].get('ca_bundle')
+        if ca_bundle:
+            client_kwargs['verify'] = ca_bundle
+        self.client = boto3.client("s3", **client_kwargs)
         logger.debug('.. Done')
 
     def _load_config(self, config_path) -> configparser.ConfigParser:
