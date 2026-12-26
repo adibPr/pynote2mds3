@@ -6,6 +6,9 @@ access_key: access
 endpoint_url: https://region.aws.com
 ; optional path to a CA bundle, required for S3 endpoints using a private CA
 ; ca_bundle: /etc/ssl/certs/ca-certificates.crt
+; optional base URL used for links in generated markdown; {bucket} is replaced
+; with the configured bucket
+; public_url: https://{bucket}.example.com
 
 [encryption]
 algo: your algo 

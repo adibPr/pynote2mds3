@@ -5,7 +5,6 @@ import sys
 import configparser
 import ntpath
 from urllib import parse
-import re
 from typing import Generator
 
 # third parties module
@@ -61,13 +60,21 @@ class S3Client:
         return encrypt_args
 
     def _get_url(self, fout: str) -> str:
-        # adding bucket name before host name
-        addr = re.sub(
-                    r"https\://", 
-                    r"https://" + self.config['credentials']['bucket'] + r".", 
-                    self.config['credentials']['endpoint_url']
-                )
-        return parse.urljoin(addr, parse.quote(fout))
+        bucket = self.config['credentials']['bucket']
+        public_url = self.config['credentials'].get('public_url')
+        if public_url:
+            base = public_url.replace('{bucket}', bucket)
+        else:
+            # adding bucket name before host name
+            endpoint = parse.urlsplit(self.config['credentials']['endpoint_url'])
+            netloc = bucket + '.' + endpoint.hostname
+            if endpoint.port:
+                netloc += ':{}'.format(endpoint.port)
+            base = parse.urlunsplit(
+                (endpoint.scheme, netloc, endpoint.path, '', '')
+            )
+        base = base.rstrip('/') + '/'
+        return parse.urljoin(base, parse.quote(fout.lstrip('/'), safe='/'))
 
 
     def upload(self, fin: str, fout: str | None = None, w_encrypt: bool = False, w_public: bool = False) -> str:

@@ -30,5 +30,11 @@ Check the `pynote2mds3 --help` for more information.
 
 If your S3 endpoint uses a private/self-signed CA (e.g. self-hosted Garage, MinIO with Caddy), add `ca_bundle: /path/to/ca-certificates.crt` under `[credentials]` in the config file, or set the `AWS_CA_BUNDLE` environment variable.
 
+By default, image links in the generated markdown use `https://{bucket}.{endpoint host}/...`. If your public image URL uses a different host, set `public_url` under `[credentials]`, using `{bucket}` as the bucket placeholder:
+
+```ini
+public_url: https://{bucket}.example.com
+```
+
 ## License
 [MIT](https://choosealicense.com/licenses/mit/)
